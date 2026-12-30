@@ -63,7 +63,7 @@ DOCS = {
 "05_pneumatic_pusher": dict(
  use="Gas-driven pusher of the kind used to separate stages or release mechanisms without pyrotechnic shock.",
  duty="4 MPa GN2, 44 mm stroke, 50 kg moving load for the simulation (all assumed).",
- works="Gas enters the port, reaches the whole piston face through a cross slot, and drives the rod out. The rod side vents through two holes. A polyurethane ring cushions the end.",
+ works="Gas enters the port, reaches the whole piston face through a cross slot, and drives the rod out. The rod side vents through four holes. A polyurethane ring cushions the end.",
  asm=["Fit the piston O-ring and cushion ring to the rod.", "Using a thread sleeve, insert the piston into the cylinder.", "Fit the rod O-ring into the gland; protect the rod thread and slide the gland over the rod.", "Screw the gland in with a pin spanner until the flange seats, then lock by a method approved for the programme."],
  test=[("Proof", "Water, 6 MPa, rod restrained in a rated fixture", "No leak or deformation"), ("Leak", "N2 at 4 MPa, extended rod restrained", "Vent holes: below 5 sccm (assumed)"), ("Low-pressure stroke", "0.3 MPa with a guided load", "Smooth full stroke"), ("Performance", "Guided load, pressure transducer and high-speed camera", "Compare with simulation")],
  risk=["NEVER fire unloaded: the stroke work (about 118 J) is far above the cushion capacity (about 3 J). The load or an external stop must absorb it.", "No locking or position sensing; no flight latching.", "Fatigue and impact loads on the gland thread are not analysed."]),

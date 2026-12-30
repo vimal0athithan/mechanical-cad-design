@@ -13,9 +13,9 @@ Gas-driven pusher of the kind used to separate stages or release mechanisms with
 4 MPa GN2, 44 mm stroke, 50 kg moving load for the simulation (all assumed).
 
 ## How it works
-Gas enters the port, reaches the whole piston face through a cross slot, and drives the rod out. The rod side vents through two holes. A polyurethane ring cushions the end.
+Gas enters the port, reaches the whole piston face through a cross slot, and drives the rod out. The rod side vents through four holes. A polyurethane ring cushions the end.
 
-Machined mass from CAD: about 419 g.
+Machined mass from CAD: about 439 g.
 
 ## Files
 - `cad/` STEP assembly and machined parts

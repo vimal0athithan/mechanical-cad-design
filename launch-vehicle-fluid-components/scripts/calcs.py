@@ -112,6 +112,14 @@ SHEETS = {
  ("Ac","Cushion ring area (dia 28 / 16)","=PI()/4*(28^2-16^2)","mm2","CAD"),
  ("Uc","Cushion energy at 30 percent strain (E = 40 MPa, t = 4)","=0.5*40*0.3^2*{Ac}*4/1000","J","rough; E assumed"),
  ("ratio","Stroke work / cushion capacity","={E}/{Uc}","-","> 1: load or external stop must absorb"),
+ (None, "Mounting screws (4 x M5 ISO 4762)"),
+ ("Fm","Load per screw at proof, 4 screws","=1.5*{p}*PI()/4*{Db}^2/4","N","no preload or prying included"),
+ ("As","M5 tensile stress area",14.2,"mm2","ISO 898"), ("ss","Screw stress at proof","={Fm}/{As}","MPa","A2-70 proof stress 450"),
+ ("hc","Head clearance to cylinder wall (PCD 52, head 8.5, wall dia 40)","=52/2-8.5/2-40/2","mm","CAD, must be > 0"),
+ (None, "Gland vents (4 x dia 2.5 on PCD 25)"),
+ ("web","Wall between vent hole and seal groove (dia 20.45 max)","=25/2-2.5/2-20.45/2","mm","CAD, target 1"),
+ ("Av","Total vent area","=4*PI()/4*2.5^2","mm2","CAD"),
+ ("ve","Mean air speed in vents at 2.06 m/s rod speed","=PI()/4*({Db}^2-16^2)*2.06/{Av}","m/s","incompressible; end of stroke, 50 kg load"),
 ],
 }
 

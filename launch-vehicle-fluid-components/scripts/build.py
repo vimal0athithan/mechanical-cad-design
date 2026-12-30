@@ -116,15 +116,17 @@ def flange_joint():
 # ---------------------------------------------------------------- 5 pneumatic pusher
 def pusher():
     cyl = rev([(0, 4.46), (8, 4.46), (8, 2), (10, 2), (10, 15), (78, 15), (78, 17), (90, 17), (90, 20),
-               (10, 20), (10, 28), (0, 28)])
-    for k in range(4):
+               (10, 20), (10, 32), (0, 32)])
+    for k in range(4):         # M5 clearance holes on PCD 52: room for a dia 8.5 screw head beside the dia 40 wall
         a = pi / 4 + k * pi / 2
-        cyl = cyl.cut(cylx(-1, 11, 2.75, 24 * m.cos(a), 24 * m.sin(a)))
+        cyl = cyl.cut(cylx(-1, 11, 2.75, 26 * m.cos(a), 26 * m.sin(a)))
     gland = rev([(70, 8), (70, 14.95), (78, 14.95), (78, 17), (90, 17), (90, 20), (96, 20), (96, 8),
                  (86.6, 8), (86.6, 10.2), (83, 10.2), (83, 8)])
-    for s_ in (1, -1):
-        gland = gland.cut(cylx(69, 97, 1.5, 12 * s_, 0))
-        gland = gland.cut(cylx(92, 97, 2.0, 0, 14 * s_))     # spanner drive holes
+    for k in range(4):         # vent holes on PCD 25: about 1 mm of wall to the rod seal groove
+        a = k * pi / 2
+        gland = gland.cut(cylx(69, 97, 1.25, 12.5 * m.cos(a), 12.5 * m.sin(a)))
+    for a in (pi / 4, 5 * pi / 4):
+        gland = gland.cut(cylx(92, 97, 2.0, 14 * m.cos(a), 14 * m.sin(a)))     # spanner drive holes
     piston = rev([(10, 0), (10, 6), (12, 6), (12, 14.95), (15, 14.95), (15, 12.8), (18.6, 12.8),
                   (18.6, 14.95), (22, 14.95), (22, 8), (110, 8), (110, 5), (122, 5), (122, 0)])
     piston = piston.cut(box(9, 11.5, -7, 7, -1, 1)).clean()     # pressure slot across the end boss
@@ -212,7 +214,7 @@ def flow_tests():
     t("flange joint", "seal removed: external leak appears", True, joined(s[:2], -30, 30, bore, out))
     # pusher
     pp = pusher(); s = [p.solid for p in pp]
-    press, vent = (0.5, 0, 0), (96.5, 12, 0)
+    press, vent = (0.5, 0, 0), (96.5, 12.5, 0)
     t("pusher", "piston seal fitted: pressure side separated from vent", False, joined(s, 0, 123, press, vent))
     t("pusher", "piston seal removed: leak to vent appears", True, joined(s[:4] + s[5:], 0, 123, press, vent))
     for x in (0, 22, 44):

@@ -15,6 +15,9 @@ FITS = {  # ISO 286 limits in mm for the nominal sizes used here
  "30 H8": ("+0.033", "0"), "62.1 H8": ("+0.046", "0"), "18.1 H9": ("+0.052", "0"), "18 h9": ("0", "-0.043"), "62 h7": ("0", "-0.030"),
  "21.9 f7": ("-0.020", "-0.041"), "26.9 f7": ("-0.020", "-0.041"), "29.9 f7": ("-0.020", "-0.041"), "16.9 f7": ("-0.016", "-0.034"), "16 f7": ("-0.016", "-0.034")}
 
+REV = {"PP-01": ("C", "Flange dia 64 and PCD 52: clearance for M5 screw heads"), "PP-02": ("C", "4 vents dia 2.5 on PCD 25: thicker wall at seal groove"),
+       "05-ASSY": ("C", "PP-01 and PP-02 changed to Rev C")}
+
 # Part data. All x values are model stations.  I inner diameters, L/R outer diameters dimensioned at the left/right end,
 # B/T lengths below/above, G geometric tolerances, D datum, F finish, N leaders, det detail views, end views with their callouts.
 D8 = 2.75
@@ -82,17 +85,17 @@ S = {
   det=[dict(c=(1.2, 30.4), r=D8, k=8, H=[(0, 2, 1)], N=[((0.9, 31.05), (-8, 14), "%%c62.1 H8", -1)], D=((1.3, 31.05), -9), G=[((2, 28.8), (-32, -12), "FLAT", "0.03", None)], note="Recess and seal face, Ra 0.4")],
   ends=[("L", None, None, [((0, 38.3), (18, 14), "8x %%c6.6 THRU|EQUALLY SPACED", 1)], [], ("POS", "%%c0.2", "A")), ("R", None, None, [])], fits=["62.1 H8"],
   notes=["8 holes dia 6.6 on PCD 70 at 45 deg spacing, position dia 0.2 to A. Section turned to pass through a hole.", "Recess floor is the seal face: Ra 0.4, circular lay, no radial scratches.", "Stub 44 / 40 for orbital TIG weld to the line.", "Clean and degrease for liquid-oxygen service."]),
-"PP-01": dict(k=1.5, rot=45, I=[(30, 42, "%%c<> H8"), (34, 85, "M34x1.5-6H")], L=[(48, 0, 1, "PCD %%c<>", 0), (56, 0, 2, "%%c<>")], R=[(40, 90, 1, "%%c<>")], B=[(0, 10, 1), (10, 78, 1), (0, 90, 2)],
-  G=[((56, 15), (-6, 14), "CYL", "0.02", None), ((90, 18.5), (14, 8), "PERP", "0.05", "A"), ((0, 26), (-40, 12), "PERP", "0.05", "A")], D=((64, -15), 8), F=[((22, -15), "0.4", 1)],
+"PP-01": dict(k=1.5, rot=45, I=[(30, 42, "%%c<> H8"), (34, 85, "M34x1.5-6H")], L=[(52, 0, 1, "PCD %%c<>", 0), (64, 0, 2, "%%c<>")], R=[(40, 90, 1, "%%c<>")], B=[(0, 10, 1), (10, 78, 1), (0, 90, 2)],
+  G=[((56, 15), (-6, 14), "CYL", "0.02", None), ((90, 18.5), (14, 8), "PERP", "0.05", "A"), ((0, 30), (-40, 8), "PERP", "0.05", "A")], D=((64, -15), 8), F=[((22, -15), "0.4", 1)],
   det=[dict(c=(8, 3.2), r=4.4, k=5, H=[(8, 10, 1)], N=[((9, 2), (12, -10), "%%c4", 1), ((6, 4.46), (-10, 10), "M10x1-6H|8 DEEP", -1)], note="Gas port"),
        dict(c=(78, 16), r=D8, k=8, N=[((78, 15.4), (10, -8), "LEAD-IN 20%%d|TO %%c30 H8", 1)], note="Chamfer at machining, not in model")],
-  ends=[("L", None, None, [((0, 26.75), (16, 14), "4x %%c5.5 THRU|EQUALLY SPACED", 1)])], fits=["30 H8"],
-  notes=["Hard anodise 25 um. Hone the bore to 30 H8 and Ra 0.4 after anodising.", "4 mounting holes dia 5.5 on PCD 48. Section turned to pass through a hole.", "Port M10x1 to ISO 6149-1."]),
-"PP-02": dict(k=2, rot=90, I=[(16, 73, "%%c<> H8")], L=[(29.9, 70, 1, "%%c<> f7"), (34, 79, 2, "M34x1.5-6g")], R=[(24, 96, 1, "PCD %%c<>", 0), (40, 96, 2, "%%c<>")], B=[(70, 78, 1), (78, 90, 1), (70, 96, 2)], T=[(70, 83, 1)],
+  ends=[("L", None, None, [((0, 28.75), (16, 14), "4x %%c5.5 THRU|EQUALLY SPACED", 1)])], fits=["30 H8"],
+  notes=["Hard anodise 25 um. Hone the bore to 30 H8 and Ra 0.4 after anodising.", "4 mounting holes dia 5.5 on PCD 52 for M5 socket head screws. Section turned to pass through a hole.", "Port M10x1 to ISO 6149-1."]),
+"PP-02": dict(k=2, rot=90, I=[(16, 73, "%%c<> H8")], L=[(29.9, 70, 1, "%%c<> f7"), (34, 79, 2, "M34x1.5-6g")], R=[(25, 96, 1, "PCD %%c<>", 0), (40, 96, 2, "%%c<>")], B=[(70, 78, 1), (78, 90, 1), (70, 96, 2)], T=[(70, 83, 1)],
   G=[((72, 14.95), (-46, 14), "CONC", "0.05", "A"), ((90, 18.5), (8, 12), "PERP", "0.05", "A")], D=((79.5, -8), 6),
   det=[dict(c=(84.8, 9.1), r=D8, k=8, H=[(83, 86.6, 1)], N=[((84.8, 10.2), (6, 16), "%%c20.4 +0.05/0|Ra 0.8", 1), ((82.6, 8), (-8, -8), "%%c16 H8", -1)], note="Rod seal groove, AS568-114")],
-  ends=[("L", None, None, []), ("R", None, None, [((0, 13.4), (16, 14), "2x %%c3 VENT, THRU", 1), ((14, 0), (14, -26), "2x %%c4 x 4 DEEP, SPANNER|14 FROM AXIS", 1)])], fits=["16 H8", "29.9 f7"],
-  notes=["2 vent holes dia 3, 12 from the axis. Never plug them or connect them to pressure.", "Rod seal groove 3.6 wide, Ra 0.8.", "Spanner holes are at 90 deg to the vent holes.", "Hard anodised."]),
+  ends=[("L", None, None, []), ("R", None, None, [((0, 13.7), (16, 14), "4x %%c2.5 VENT, THRU", 1), ((9.9, -9.9), (14, -26), "2x %%c4 x 4 DEEP, SPANNER|14 FROM AXIS", 1)])], fits=["16 H8", "29.9 f7"],
+  notes=["4 vent holes dia 2.5 on PCD 25. Never plug them or connect them to pressure.", "Rod seal groove 3.6 wide, Ra 0.8.", "Spanner holes are midway between the vent holes.", "Hard anodised."]),
 "PP-03": dict(k=1.5, L=[(12, 10, 1, "%%c<>"), (29.9, 12, 2, "%%c<> f7")], R=[(16, 110, 1, "%%c<> f7")], N=[((117, 5), (6, 22), "M10x1.5-6g", 1)], B=[(10, 22, 1), (22, 110, 1), (10, 122, 2)],
   G=[((20.5, 14.95), (-16, 12), "RUN", "0.03", "A"), ((22, 11), (14, 6), "PERP", "0.03", "A")], D=((62, 8), 9), F=[((84, 8), "0.4", 1)],
   det=[dict(c=(16.8, 13.6), r=4.4, k=5, H=[(15, 18.6, 1), (12, 15, -1)], N=[((16.8, 12.8), (10, -10), "%%c25.6 0/-0.05|Ra 0.8", 1)], note="Piston seal groove, AS568-120")],
@@ -105,7 +108,7 @@ def scale_txt(k): return "%g:1" % k
 def part_sheet(part, spec, sheet_no, mass):
     s0 = part.solid; s = s0.rotate((0, 0, 0), (1, 0, 0), spec["rot"]) if spec.get("rot") else s0
     bb = s0.BoundingBox(); k = spec["k"]; name = part.name
-    sh = Sheet(name[0].upper() + name[1:], part.pid, part.mat, scale_txt(k), sheet_no, mass)
+    sh = Sheet(name[0].upper() + name[1:], part.pid, part.mat, scale_txt(k), sheet_no, mass, **({"rev": REV[part.pid]} if part.pid in REV else {}))
     dias, xs = model_sizes(s0); near = lambda v, st: any(abs(v - q) < .011 for q in st)
     chk = lambda what, v, st, on=1: CheckLog.add(part.pid, what, v, near(v, st)) if on else None
     x0, x1 = bb.xmin, bb.xmax; od = max(dias)
@@ -154,7 +157,7 @@ def part_sheet(part, spec, sheet_no, mass):
             sh.edges(ev, g); r = od / 2 * k2 + 3
             sh.centre((ex - r, vy), (ex + r, vy)); sh.centre((ex, vy - r), (ex, vy + r))
             if part.pid.startswith("FJ"): sh.circle((ex, vy), 35 * k2, "CENTER")
-            if part.pid == "PP-01": sh.circle((ex, vy), 24 * k2, "CENTER")
+            if part.pid == "PP-01": sh.circle((ex, vy), 26 * k2, "CENTER")
             rr = od / 2 * k2; ly = vy - rr - 13
             if af:
                 CheckLog.add(part.pid, "across flats", af, any(f.geomType() == "PLANE" and abs(abs(f.Center().y) - af / 2) < .01 and abs(f.normalAt().y) > .99 for f in s0.Faces()))
@@ -225,7 +228,7 @@ def asm_sheet(key, title, parts, sheet_no, mass):
     k, duty = ASM[key]; rot = 67.5 if key.startswith("04") else 0
     sol = [p.solid.rotate((0, 0, 0), (1, 0, 0), rot) if rot else p.solid for p in parts]
     bbs = [q.BoundingBox() for q in sol]; x0, x1 = min(b.xmin for b in bbs), max(b.xmax for b in bbs); od = 2 * max(b.zmax for b in bbs)
-    sh = Sheet(title, key[:2] + "-ASSY", "See parts list", scale_txt(k), sheet_no, mass, "See part drawings")
+    sh = Sheet(title, key[:2] + "-ASSY", "See parts list", scale_txt(k), sheet_no, mass, "See part drawings", **({"rev": REV[key[:2] + "-ASSY"]} if key[:2] + "-ASSY" in REV else {}))
     cx, cy = 150, 190; tf = lambda x, z: (cx + (x - (x0 + x1) / 2) * k, cy + z * k)
     groups = {}
     for p, q in zip(parts, sol): groups.setdefault(p.pid, []).append((p, q))

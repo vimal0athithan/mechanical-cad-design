@@ -83,7 +83,7 @@ def model_sizes(solid):
 
 # ------------------------------------------------------------------ sheet
 class Sheet:
-    def __init__(s, title, number, material, scale, sheet, mass=None, finish="Ra 1.6 unless stated"):
+    def __init__(s, title, number, material, scale, sheet, mass=None, finish="Ra 1.6 unless stated", rev=("B", "Redrawn with full dimensions, detail views and fits")):
         s.doc = ezdxf.new("R2010", setup=True); s.doc.header["$INSUNITS"] = 4
         s.msp = s.doc.modelspace(); s.part = number
         st = s.doc.styles.new("VT"); st.dxf.font = "LiberationSans-Regular.ttf"
@@ -95,7 +95,7 @@ class Sheet:
         for k, v in dict(dimtxt=2.5, dimasz=2.2, dimexe=1.0, dimexo=1.0, dimgap=0.7, dimdec=2, dimzin=8, dimdsep=ord("."),
                          dimtad=1, dimtxsty="VT", dimclrd=5, dimclre=5, dimclrt=5, dimtih=0, dimtoh=0, dimlwd=18, dimlwe=18,
                          dimtix=0, dimtmove=0).items(): d.set_dxf_attrib(k, v)
-        s.frame(title, number, material, scale, sheet, mass, finish)
+        s.frame(title, number, material, scale, sheet, mass, finish, rev)
 
     # primitives
     def line(s, a, b, layer="OUTLINE", **k): s.msp.add_line(a, b, dxfattribs=dict(layer=layer, **k))
@@ -113,7 +113,7 @@ class Sheet:
         e = s.msp.add_hatch(color=7, dxfattribs=dict(layer="TEXT")); e.set_solid_fill(color=7); e.rgb = (255, 255, 255)
         e.paths.add_polyline_path([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
 
-    def frame(s, title, number, material, scale, sheet, mass, finish):
+    def frame(s, title, number, material, scale, sheet, mass, finish, rev):
         s.rect(5, 5, W - 10, H - 10)
         for i in range(8):   # zone marks
             x = 5 + (W - 10) * (i + .5) / 8; s.text(x, 7.2, str(8 - i), 2, "CENTER"); s.text(x, H - 7.2, str(8 - i), 2, "CENTER")
@@ -131,14 +131,14 @@ class Sheet:
         cell(x, y + 24, "MATERIAL", material); cell(x + 74, y + 24, "MASS (CAD)", "-" if mass is None else "%.1f g" % mass)
         cell(x, y + 16, "DESIGNED AND DRAWN BY", "Vimal"); cell(x + 38, y + 16, "DATE", DATE); cell(x + 74, y + 16, "CHECKED BY", "")
         cell(x, y + 8, "SCALE", scale); cell(x + 38, y + 8, "SIZE", "A3"); cell(x + 74, y + 8, "SHEET", sheet)
-        cell(x, y, "GENERAL TOLERANCE", "ISO 2768-mK"); cell(x + 38, y, "UNITS / FINISH", "mm / um. " + finish, 1.9); cell(x + 95, y, "REV", "B", bold=True)
+        cell(x, y, "GENERAL TOLERANCE", "ISO 2768-mK"); cell(x + 38, y, "UNITS / FINISH", "mm / um. " + finish, 1.9); cell(x + 95, y, "REV", rev[0], bold=True)
         for cx, y0, y1 in ((38, 0, 24), (74, 8, 32), (95, 0, 8)): s.line((x + cx, y + y0), (x + cx, y + y1), "OUTLINE")
         # third-angle symbol
         gx, gy = x + 104, y + 28
         s.pline([(gx - 6, gy - 1.2), (gx - 1, gy - 2.2), (gx - 1, gy + 2.2), (gx - 6, gy + 1.2)], "THIN", True)
         s.circle((gx + 4, gy), 2.2, "THIN"); s.circle((gx + 4, gy), 1.2, "THIN")
         s.rect(x, y + 56, w, 5, "OUTLINE")
-        s.text(x + 1.5, y + 58.5, "REV B  %s  Redrawn with full dimensions, detail views and fits" % DATE, 1.8)
+        s.text(x + 1.5, y + 58.5, "REV %s  %s  %s" % (rev[0], DATE, rev[1]), 1.8)
 
     # dimensions: k = paper mm per model mm
     def lin(s, base, p1, p2, k, angle=0, text="<>", shift=None):
