@@ -71,10 +71,10 @@ DOCS = {
 
 def readme_for(key, title, mass_g):
     d = DOCS[key]
-    out = ["# %s" % title, "", "Author: Vimal. **Study design. Not reviewed or released for hardware use.**", "",
+    out = ["# %s" % title, "", "**Designed by Vimal.** Concept design, not yet built or tested. Not released for hardware use.", "",
            "![cutaway](render_cutaway.png)", "", "![section](assembly_section.png)", "",
            "## Purpose", d["use"], "", "## Duty (assumed)", d["duty"], "", "## How it works", d["works"], "",
-           "Machined mass from CAD: about %.0f g." % mass_g, "", "## Files", "- `cad/` STEP assembly and machined parts", "- `drawings/` A3 assembly and part drawings with GD&T",
+           "Machined mass from CAD: about %.0f g." % mass_g, "", "## Files", "- `cad/` STEP assembly and machined parts", "- `drawings/` detailed A3 drawings (PDF): sections, detail views, fits, GD&T and parts list; the same sheets as DXF in `drawings/dxf/`",
            "- calculations: `../design_calculations.xlsx`; parts list: `../BOM.xlsx`", "", "## Assembly instructions"]
     out += ["%d. %s" % (i + 1, s) for i, s in enumerate(d["asm"])]
     out += ["", "## Test procedure (draft; a test engineer must approve it)",
@@ -93,7 +93,7 @@ def main():
     rows = "\n".join("| [%s](%s/) | %s |" % (t, k, DOCS[k]["use"]) for k, (t, _) in build.ASSEMBLIES.items())
     (ROOT / "README.md").write_text("""# Launch-vehicle fluid components
 
-Five fluid-control study designs by **Vimal**: CAD, manufacturing drawings, calculations, parts list and test drafts.
+Five fluid-control components designed by **Vimal**: CAD, manufacturing drawings, calculations, parts list and test drafts.
 
 | Component | What it is for |
 |---|---|
@@ -109,7 +109,7 @@ Nothing here has been built or tested. Pressures, flows and factors are assumed.
 standard by note only, and seal glands must be confirmed with a seal vendor. A qualified engineer must review before anything is made or pressurised.
 
 ## Rebuild
-    pip install cadquery matplotlib openpyxl
+    pip install cadquery matplotlib openpyxl ezdxf shapely pymupdf
     python scripts/build.py && python scripts/calcs.py && python scripts/drawings.py && python scripts/docs.py
 (`calcs.py` uses LibreOffice to recalculate the workbook.)
 """ % rows)

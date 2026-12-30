@@ -1,6 +1,6 @@
 # Launch-Vehicle Fluid Components
 
-Five fluid-control study designs: 3D models, drawings, calculations and parts list.
+Five fluid-control components **designed by Vimal**: 3D models, detailed drawings, calculations and parts list.
 
 | Component | Function | View |
 |---|---|---|
@@ -11,9 +11,10 @@ Five fluid-control study designs: 3D models, drawings, calculations and parts li
 | [Pneumatic pusher](05_pneumatic_pusher/) | Gas-driven stage or mechanism separation | <img src="05_pneumatic_pusher/render_cutaway.png" width="220"> |
 
 ## Engineering work
+- Detailed A3 drawings: 5 assemblies and 14 parts, as PDF and DXF, in each component’s `drawings` folder
 - [Design calculations](design_calculations.xlsx)
 - [Bill of materials](BOM.xlsx)
 - [Model checks](CHECKS.md)
 - Simulations: check-valve pressure drop and pusher stroke
 
-*Study designs: not built or tested, and no CFD or FEA analysis.*
+*Concept designs: not yet built or tested, and no CFD or FEA analysis.*

@@ -1,6 +1,6 @@
 # GN2 pressurant check valve
 
-Author: Vimal. **Study design. Not reviewed or released for hardware use.**
+**Designed by Vimal.** Concept design, not yet built or tested. Not released for hardware use.
 
 ![cutaway](render_cutaway.png)
 
@@ -19,7 +19,7 @@ Machined mass from CAD: about 328 g.
 
 ## Files
 - `cad/` STEP assembly and machined parts
-- `drawings/` A3 assembly and part drawings with GD&T
+- `drawings/` detailed A3 drawings (PDF): sections, detail views, fits, GD&T and parts list; the same sheets as DXF in `drawings/dxf/`
 - calculations: `../design_calculations.xlsx`; parts list: `../BOM.xlsx`
 
 ## Assembly instructions

@@ -1,4 +1,4 @@
-"""Five launch-vehicle fluid components (concept/study designs). Author: Vimal.
+"""Five launch-vehicle fluid components (concept designs). Author: Vimal.
 Builds the CAD with CadQuery, runs geometry and flow-path checks, exports STEP.
 Units: mm. Axis of every assembly: X."""
 import itertools, math as m, pathlib, sys
